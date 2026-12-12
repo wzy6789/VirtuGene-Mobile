@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#151126">
+  <meta name="theme-color" content="#100d1a">
   <title>逢星之境 · 逢星 VirtuGene</title>
   <meta name="description" content="认识逢星 VirtuGene。为 AI 角色设定性格与背景，聊日常、走进故事，亲手管理共同记忆，在生活助理和日记里整理今天。">
   <link rel="canonical" href="https://virtugene.com/">
@@ -11,20 +11,23 @@
   <meta property="og:title" content="逢星之境 · 逢星 VirtuGene">
   <meta property="og:description" content="让数字灵魂，走进你的日常。">
   <meta property="og:url" content="https://virtugene.com/">
-  <meta property="og:image" content="https://virtugene.com/assets/astral/lake.webp">
+  <meta property="og:image" content="https://virtugene.com/assets/hall/ribbon.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/selected/app-mark.png">
-  <link rel="preload" href="./assets/astral/song.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./atelier.css?v=astral-1212">
-  <link rel="stylesheet" href="./scene.css?v=astral-1212">
-  <link rel="stylesheet" href="./life.css?v=astral-1212">
-  <link rel="stylesheet" media="(max-width: 760px), (max-width: 950px) and (max-height: 520px) and (pointer: coarse)" href="./pocket.css?v=astral-1212">
-  <script defer src="./atelier.js?v=astral-1212b"></script>
-  <script defer src="./scene.js?v=astral-1212b"></script>
-  <script defer src="./crystal.js?v=astral-1212"></script>
-  <script defer src="./rain.js?v=astral-1212"></script>
-  <script defer src="./comet.js?v=astral-1212"></script>
-  <script defer src="./starlight.js?v=astral-1212"></script>
+  <link rel="preload" href="./assets/hall/song.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./atelier.css?v=hall-1212">
+  <link rel="stylesheet" href="./scene.css?v=hall-1212">
+  <link rel="stylesheet" href="./life.css?v=hall-1212">
+  <link rel="stylesheet" href="./memory.css?v=hall-1212">
+  <link rel="stylesheet" href="./orbit.css?v=hall-1212">
+  <link rel="stylesheet" media="(max-width: 760px), (max-width: 950px) and (max-height: 520px) and (pointer: coarse)" href="./pocket.css?v=hall-1212">
+  <script defer src="./atelier.js?v=hall-1212"></script>
+  <script defer src="./scene.js?v=hall-1212"></script>
+  <script defer src="./crystal.js?v=hall-1212"></script>
+  <script defer src="./nocturne.js?v=hall-1212"></script>
+  <script defer src="./orbit.js?v=hall-1212"></script>
+  <script defer src="./comet.js?v=hall-1212"></script>
+  <script defer src="./starlight.js?v=hall-1212"></script>
 </head>
 <body>
   <a class="skip" href="#content">跳至正文</a>
@@ -32,7 +35,7 @@
     <div class="wrap nav-inner">
       <a class="brand" href="#hero" aria-label="逢星之境首页"><img src="./assets/selected/app-mark.png" width="36" height="36" alt=""><b>逢星</b><span class="wordmark" lang="en">VirtuGene</span></a>
       <nav class="primary-nav" aria-label="主导航">
-        <a href="#experience">角色陪伴</a><a href="#memory">共同记忆</a><a href="#daily">日常与世界</a><a href="#gallery">界面图集</a>
+        <a href="#experience">AI 角色陪伴</a><a href="#memory">共同记忆</a><a href="#daily">日常与世界</a><a href="#gallery">界面图集</a>
       </nav>
       <div class="nav-actions">
         <a class="nav-cta" href="#experience">体验逢星</a>
@@ -40,34 +43,31 @@
       </div>
     </div>
     <nav id="mobile-menu" class="mobile-menu" aria-label="移动端导航" hidden>
-      <a href="#experience">角色陪伴</a><a href="#memory">共同记忆</a><a href="#daily">日常与世界</a><a href="#gallery">界面图集</a>
+      <a href="#experience">AI 角色陪伴</a><a href="#memory">共同记忆</a><a href="#daily">日常与世界</a><a href="#gallery">界面图集</a>
     </nav>
   </header>
   <main id="content">
     <section id="hero" class="hero" aria-labelledby="hero-title">
-      <picture class="hero-art">
-        <source media="(max-width: 760px) and (orientation: portrait), (max-width: 1000px) and (max-aspect-ratio: 4/5)" srcset="./assets/astral/lake-phone.webp" width="941" height="1672">
-        <img src="./assets/astral/lake.webp" width="1672" height="941" alt="" fetchpriority="high">
-      </picture>
-      <canvas class="crystal" aria-hidden="true" data-water="./assets/astral/water.webp" data-water-phone="./assets/astral/water-phone.webp"></canvas>
-      <div class="sky-light" aria-hidden="true">
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <div class="hero-art" aria-hidden="true">
+        <img src="./assets/hall/ribbon.webp" width="1440" height="1440" alt="" fetchpriority="high">
+        <canvas class="crystal"></canvas>
+        <div class="caustic"></div>
       </div>
       <div class="wrap hero-inner">
         <h1 id="hero-title"><span>让数字灵魂，</span><span>走进你的日常。</span></h1>
         <div class="actions">
-          <a class="button primary" href="#experience">体验 AI 陪伴</a>
+          <a class="button primary" href="#experience">体验角色陪伴</a>
           <a class="button outline" href="#memory">共同记忆</a>
         </div>
       </div>
     </section>
 
     <section class="experience" id="experience" aria-labelledby="experience-title">
-      <picture class="rain-window">
-        <source media="(max-width: 760px) and (orientation: portrait)" srcset="./assets/astral/rain-phone.webp" width="941" height="1672">
-        <img class="landscape" src="./assets/astral/rain.webp" width="1672" height="941" alt="" loading="lazy">
-      </picture>
       <div class="wrap experience-grid">
+        <div class="engraving" aria-hidden="true">
+          <div class="moon"></div>
+          <canvas class="lake-lines"></canvas>
+        </div>
         <div class="experience-head">
           <h2 id="experience-title">雨夜，窗边</h2>
           <div class="tabs" role="tablist" aria-label="相处方式">
@@ -88,7 +88,10 @@
                 <div class="scene-line"><span>星遥</span><p>上次你说，等读到这一页，<br>要念给我听的。</p></div>
               </div>
             </div>
-            <button class="scene-control" type="button" data-scene-toggle aria-controls="chat-reply" aria-expanded="true" data-open-label="接着聊" data-close-label="重看对话">接着聊</button>
+            <div class="letter-actions">
+              <button class="scene-control" type="button" data-scene-toggle aria-controls="chat-reply" aria-expanded="true" data-open-label="接着聊" data-close-label="重看对话">接着聊</button>
+              <a href="#memory" data-memory>查看这段记忆</a>
+            </div>
           </div>
         </div>
         <div class="feature-panel" id="panel-voice" role="tabpanel" aria-labelledby="tab-voice">
@@ -128,12 +131,12 @@
     </section>
 
     <section class="memory" id="memory" aria-labelledby="memory-title">
-      <img class="landscape" src="./assets/astral/dawn.webp" width="1774" height="887" alt="" loading="lazy">
       <div class="wrap memory-grid">
         <h2 id="memory-title">记得你说过的<br>那些小事。</h2>
         <details class="memory-source" id="memory-source">
           <summary>
-            <span class="memory-statement">“下雨的晚上，喜欢给自己泡一杯热茶。”</span>
+            <canvas class="book-seal" width="600" height="600" aria-hidden="true"></canvas>
+            <span class="memory-statement">下雨的晚上，<br>喜欢给自己<br>泡一杯热茶。</span>
             <span class="memory-switch"><span class="when-closed">查看原话</span><span class="when-open">收起原话</span></span>
           </summary>
           <blockquote><span>你</span>“外面下雨了，我去泡杯热茶。你陪我坐一会儿吧。”</blockquote>
@@ -142,21 +145,38 @@
     </section>
 
     <section class="daily" id="daily" aria-labelledby="daily-title">
-      <img class="landscape" src="./assets/astral/midnight.webp" width="1774" height="887" alt="" loading="lazy">
-      <canvas class="fireflies" aria-hidden="true"></canvas>
       <div class="wrap daily-inner">
         <div class="daily-focus">
           <h2 id="daily-title">日常与世界</h2>
-          <div class="today-sample">
-            <input type="checkbox" id="today-sample" autocomplete="off" aria-label="整理昨晚的读书笔记">
+          <div class="today-sample" role="group" aria-label="生活助理">
+            <input type="checkbox" id="today-sample" autocomplete="off">
             <label for="today-sample">整理昨晚的读书笔记</label>
           </div>
         </div>
         <div class="world-pages">
-          <details class="world-entry" id="world-diary"><summary>日记</summary><p>湖面起雾了。今晚把那一页读给星遥听，念到最后一句，雨刚好停了。</p></details>
-          <details class="world-entry" id="world-moments"><summary>朋友圈</summary><p>今晚读完一本书，喝完一杯茶。窗外的山上，亮起了第一盏灯。</p></details>
-          <details class="world-entry" id="world-todo"><summary>待办</summary><p>明晚去图书馆还书，看看那本诗集有没有人借走。</p></details>
-          <details class="world-entry" id="world-story"><summary>星域</summary><p>《湖边重逢》<br>木栈桥尽头，星遥正提着灯等你。</p><a href="#experience" data-resume>继续故事</a></details>
+          <div class="orrery" aria-hidden="true">
+            <i class="orbit-band ecliptic"></i>
+            <i class="orbit-band meridian"></i>
+            <i class="orbit-band equator"></i>
+            <div class="orbit-jewel"></div>
+            <i class="orbit-band equator foreground"></i>
+          </div>
+          <details class="world-entry" id="world-diary">
+            <summary>日记</summary>
+            <div class="world-leaf"><span aria-hidden="true">日记</span><p>湖面起雾了。今晚把那一页读给星遥听，念到最后一句，雨刚好停了。</p></div>
+          </details>
+          <details class="world-entry" id="world-moments">
+            <summary>朋友圈</summary>
+            <div class="world-leaf"><span aria-hidden="true">朋友圈</span><p>今晚读完一本书，喝完一杯茶。窗外的山上，亮起了第一盏灯。</p></div>
+          </details>
+          <details class="world-entry" id="world-todo">
+            <summary>待办</summary>
+            <div class="world-leaf"><span aria-hidden="true">待办</span><p>明晚去图书馆还书，看看那本诗集有没有人借走。</p></div>
+          </details>
+          <details class="world-entry" id="world-story">
+            <summary>星域</summary>
+            <div class="world-leaf"><span aria-hidden="true">星域</span><p>《湖边重逢》<br>木栈桥尽头，星遥正提着灯等你。</p><a href="#experience" data-resume>继续故事</a></div>
+          </details>
         </div>
       </div>
     </section>

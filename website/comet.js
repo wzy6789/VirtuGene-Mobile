@@ -197,7 +197,7 @@
     erase();
     if (live && (pageMoved || moved)) {
       const surface = document.elementFromPoint(x, y);
-      onPaper = !!surface?.closest('#memory,#gallery,#download');
+      onPaper = !!surface?.closest('#experience,#memory,#gallery,#download');
       pageMoved = false;
     }
     const palette = onPaper ? paper : night;
