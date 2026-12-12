@@ -28,7 +28,7 @@ for (const file of files) {
   if (ext === '.html' || ext === '.css') {
     const text = await readFile(from, 'utf8');
     if (ext === '.html') {
-      for (const match of text.matchAll(/\b(?:src|href|poster)=["']([^"']*)["']/g)) include(file, match[1]);
+      for (const match of text.matchAll(/\b(?:src|href|poster|data-water|data-water-phone)=["']([^"']*)["']/g)) include(file, match[1]);
       for (const match of text.matchAll(/\bsrcset=["']([^"']+)["']/g)) {
         for (const item of match[1].split(',')) include(file, item.trim().split(/\s+/)[0]);
       }

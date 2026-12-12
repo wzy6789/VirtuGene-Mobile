@@ -90,6 +90,15 @@
       }
 
       select(tabs.find(function (tab) { return tab.getAttribute('aria-selected') === 'true'; }) || tabs[0]);
+      var resume = document.querySelector('[data-resume]');
+      var story = tabs.find(function (tab) { return tab.id === 'tab-story'; });
+      if (resume && story) resume.addEventListener('click', function (event) {
+        if (!isPlainClick(event)) return;
+        event.preventDefault();
+        if (location.hash !== resume.hash) history.pushState(null, '', resume.hash);
+        document.getElementById('experience').scrollIntoView();
+        select(story, true, true);
+      });
       tabs.forEach(function (tab, index) {
         tab.addEventListener('click', function () { select(tab, false, true); });
         tab.addEventListener('keydown', function (event) {
