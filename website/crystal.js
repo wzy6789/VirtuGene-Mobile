@@ -323,6 +323,10 @@
         (box.right-bounds.left)/heroWidth,(box.bottom-bounds.top)/heroHeight];
     }
     titleBox=safeBox(title);
+    const message=safeBox(hero.querySelector(".hero-message"));
+    titleBox[0]=Math.min(titleBox[0],message[0]);
+    titleBox[2]=Math.max(titleBox[2],message[2]);
+    titleBox[3]=message[3];
     actionBox=safeBox(actions);
     compact=heroWidth<760 || smallInput.matches;
     needsResize=false;

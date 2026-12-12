@@ -12,7 +12,7 @@
     paper: false, serial: 0, press: null, updated: -Infinity
   };
   const state = { pointer, time: 0, delta: 0, quality: 1 };
-  const protectedArea = 'a,button,summary,input,label,h1,h2,h3,p,blockquote,figcaption,.scene-stage,dialog,.site-nav';
+  const protectedArea = 'a,button,summary,input,textarea,select,label,h1,h2,h3,p,blockquote,figcaption,fieldset,.hero-message,.audition,.persona,.keepsake,.planner,.scene-stage,dialog,.site-nav';
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let enabled = false;
   let frame = 0;
@@ -160,13 +160,14 @@
       sync();
     });
     observer.observe(hero);
+    observer.observe(document.getElementById('gallery'));
     observer.observe(evening);
     observer.observe(document.getElementById('experience'));
   }
 
   function trackSurface(target) {
     surface = target;
-    pointer.paper = !!target?.closest('#memory,#gallery,#download');
+    pointer.paper = !!target?.closest('#memory,#download');
     pointer.overUI = !target || !!target.closest(protectedArea) || getSelection()?.isCollapsed === false;
     const button = target?.closest('.button.primary,.scene-control,.memory-switch');
     if (button !== lit) {

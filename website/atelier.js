@@ -158,8 +158,9 @@
         current = (index + gallery.length) % gallery.length;
         var link = gallery[current];
         var thumbnail = link.querySelector('img');
+        image.classList.toggle('iris-portrait', link.classList.contains('relic'));
         image.src = link.href;
-        image.alt = thumbnail ? thumbnail.alt : (link.getAttribute('data-caption') || '产品界面');
+        image.alt = thumbnail ? thumbnail.alt : (link.getAttribute('data-caption') || '场景原画');
         if (caption) caption.textContent = link.getAttribute('data-caption') || '';
         if (previous) previous.disabled = gallery.length < 2;
         if (next) next.disabled = gallery.length < 2;
@@ -169,13 +170,8 @@
         link.addEventListener('click', function (event) {
           if (!isPlainClick(event)) return;
           var scope = link.closest('[data-gallery]') || link.closest('section') || link.parentElement;
-          var seen = new Set();
-          gallery = Array.from(scope.querySelectorAll('a[data-view]')).filter(function (candidate) {
-            var visible = candidate.getClientRects().length && getComputedStyle(candidate).visibility !== 'hidden';
-            if (!visible || seen.has(candidate.href)) return false;
-            seen.add(candidate.href);
-            return true;
-          });
+          // The illustration pair remains available while a scene tab is hidden.
+          gallery = Array.from(scope.querySelectorAll('a[data-view]'));
           if (!gallery.length) return;
           event.preventDefault();
           imageOpener = link;
@@ -216,20 +212,6 @@
       });
     }
 
-    var references = document.querySelector('#gallery details');
-    if (references) {
-      function openReferences() {
-        if (location.hash === '#gallery') references.open = true;
-      }
-      document.querySelectorAll('a[href="#gallery"]').forEach(function (link) {
-        link.addEventListener('click', function (event) {
-          if (isPlainClick(event)) references.open = true;
-        });
-      });
-      window.addEventListener('hashchange', openReferences);
-      openReferences();
-    }
-
     var motionButton = document.getElementById('motion-toggle');
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     var motionWanted = true;
@@ -260,7 +242,7 @@
     if (document.fonts) document.fonts.ready.then(function () {
       updateTabIndicators.forEach(function (update) { update(); });
     });
-    var aliases = { '#release-6': '#experience', '#meet': '#experience', '#world': '#daily' };
+    var aliases = { '#character': '#gallery', '#release-6': '#experience', '#meet': '#experience', '#world': '#daily' };
     function resolveLegacyAnchor() {
       var destination = aliases[location.hash];
       if (!destination || !document.querySelector(destination)) return;

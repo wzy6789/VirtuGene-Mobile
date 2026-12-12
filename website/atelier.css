@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Atelier Song";
-  src: url("./assets/astral/song.woff2") format("woff2");
+  src: url("./assets/astral/song.woff2?v=58da3e3637") format("woff2");
   font-weight: 500;
   font-display: swap;
 }
@@ -103,7 +103,7 @@ h2 { font-size: clamp(42px,4.6vw,86px); line-height: 1.28; letter-spacing: -.035
 }
 .hero h1 span { display: block; }
 .hero h1 span + span { color: #f8e8fd; }
-.actions { margin-top: clamp(32px,3.3vw,62px); display: flex; gap: clamp(25px,2.6vw,48px); align-items: center; }
+.actions { margin-top: clamp(26px,2.4vw,44px); display: flex; gap: clamp(25px,2.6vw,48px); align-items: center; }
 .button,.scene-control,.memory-switch {
   display: inline-flex;
   align-items: center;
@@ -193,19 +193,28 @@ h2 { font-size: clamp(42px,4.6vw,86px); line-height: 1.28; letter-spacing: -.035
   .hero h1 { font-size: 5.85vw; }
   .button { font-size: 15px; }
 }
+@media (min-width:761px) and (max-width:1040px) and (min-aspect-ratio:4/5) {
+  .hero-inner { min-height:clamp(415px,calc(100svh - var(--bar)),60vw); padding-block:4vw 6vw; }
+  .hero h1 { font-size:5.45vw; }
+}
 @media (max-width:1000px) and (max-aspect-ratio:4/5) {
   .hero-inner { min-height: calc(100svh - var(--bar)); justify-content: flex-start; }
   .hero h1 { font-size: 8.6vw; }
   .hero-art img { object-position: center; }
 }
 
-.viewer { color-scheme:light; max-width: min(92vw, 720px); max-height:95svh; padding:0; color:var(--ink); background:#faf7fb; border:1px solid #cdbbd6; border-radius:12px; box-shadow:0 24px 100px #17091f66; }
-.viewer::backdrop { background:#1d1225d9; }
-.viewer-inner { padding:14px clamp(14px,2.4vw,34px); display:grid; gap:8px; justify-items:center; }
-.viewer [data-close] { justify-self:end; }
-.viewer button { min-height:44px; padding:4px 18px; border:1px solid #c9b7d0; color:var(--royal); border-radius:24px; background:white; }
-.viewer img { width:auto; max-width:100%; max-height:calc(92svh - 180px); object-fit:contain; margin:auto; border-radius:8px; }
-.viewer figcaption, .viewer-inner > p { font-size:13px; text-align:center; margin-top:6px; color:var(--body); }
+.viewer {
+  color-scheme:dark; max-width:min(94vw,1360px); max-height:96svh; padding:0; color:#fff6fe; background:#1e142b;
+  border:1px solid #d8bcf052; border-radius:21px; box-shadow:0 24px 100px #090515bb;
+}
+.viewer::backdrop { background:#0e0a1ce6; }
+.viewer-inner { padding:9px clamp(10px,1.7vw,25px) 15px; display:grid; gap:7px; justify-items:center; }
+.viewer [data-close] { justify-self:end; border-color:transparent; padding-inline:12px; }
+.viewer button { min-height:44px; padding:4px 18px; border:1px solid #e4c4ff59; color:#eee1ff; border-radius:24px; }
+.viewer button:hover { background:#ffffff13; }
+.viewer img { width:auto; max-width:100%; max-height:calc(94svh - 182px); object-fit:contain; margin:auto; border-radius:12px; }
+.viewer .iris-portrait { width:min(84vw,calc(94svh - 182px)); aspect-ratio:1.04; object-fit:cover; object-position:left center; }
+.viewer figcaption { font:500 17px/1.5 var(--serif); text-align:center; margin-top:10px; color:#f7eaff; }
 .viewer-controls { display:flex; gap:12px; }
 .viewer-controls:has([data-prev]:disabled):has([data-next]:disabled) { display:none; }
 .viewer button:disabled, #motion-toggle:disabled { opacity:.68; cursor:default; }

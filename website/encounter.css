@@ -1,0 +1,159 @@
+/* The same iris follows Xingyao from first contact through chat and calls. */
+.avatar,.hero-message img {
+  object-fit:cover; flex:none; border-radius:50%; background:#4d335e;
+  box-shadow:0 0 0 1px #eed9ff88,0 0 0 4px #debdff10,0 0 30px #d493ff35;
+}
+.hero-message {
+  display:flex; align-items:center; gap:17px;
+  max-width:40%; margin-top:clamp(22px,2.2vw,42px); padding:12px 25px 12px 15px;
+  background:linear-gradient(110deg,#29203cdd,#3d30538f 64%,#4935584a);
+  box-shadow:inset 0 1px #f1d7ff50,inset 0 -1px #c1b8e426,0 12px 40px #100c2e46;
+  border-radius:20px 20px 20px 6px;
+  backdrop-filter:blur(14px);
+}
+.hero-message .sender { display:flex; align-items:baseline; gap:12px; font-size:14px; color:#f1dfff; }
+.hero-message time { font-size:12px; letter-spacing:.045em; color:#d5c6e6; }
+.hero-message p { color:#fff8f3; font-size:clamp(16px,1.25vw,21px); line-height:1.68; }
+.hero-message img { width:clamp(42px,3.4vw,64px);height:auto;aspect-ratio:1; }
+.hero-inner .actions { position:relative; }
+
+/* The illustration and the controls share a continuous ink ground. */
+.studio { isolation:isolate; overflow:clip; position:relative; background:#160e21; }
+.studio-inner {
+  max-width:2100px; margin:auto; display:grid; grid-template-columns:54% 1fr; align-items:center;
+  background:radial-gradient(ellipse at 16% 60%,#361f3f 0%,#1a1026 42%,transparent 72%);
+}
+.studio::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(#100d228c,transparent 9%,transparent 91%,#160f2580);
+}
+.relic {
+  display:block; position:relative; overflow:hidden; width:100%; aspect-ratio:1.045;
+  cursor:zoom-in;
+  mask-image:linear-gradient(90deg,#000 80%,transparent 100%);
+}
+.relic:focus-visible { outline-offset:-6px; }
+.relic-image,.prism {
+  position:absolute; inset:0; width:100%;height:100%; pointer-events:none;
+  object-fit:cover; object-position:0% 50%;
+}
+.relic::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(#160e2145,transparent 9%,transparent 89%,#160e21);
+}
+.creation {
+  --accent:#ebcdfd; position:relative; z-index:1;
+  width:min(100%,800px); padding:clamp(55px,5.6vw,118px) var(--gutter) clamp(55px,5.6vw,118px) 1.6vw;
+}
+.studio[data-tone="playful"] .creation { --accent:#ffdab7; }
+.studio[data-tone="quiet"] .creation { --accent:#c9e0ff; }
+.creation h2 { font-size:clamp(42px,4.15vw,78px); color:#fff2eb; }
+.persona { display:flex; align-items:center; gap:19px; margin-block:clamp(24px,2.2vw,44px); }
+.persona h3 { font-size:clamp(23px,1.9vw,34px); line-height:1.35; color:var(--accent); }
+.persona p { color:#ded2e1; font-size:clamp(15px,1.12vw,19px); margin-top:2px; }
+.tuning { display:none; }
+.js .tuning { display:grid; gap:12px; }
+.tuning fieldset {
+  position:relative; border:none; padding:0; margin:0; min-width:0;
+  display:block; color:#f7eef5;
+}
+.tuning legend { float:left; line-height:46px; padding:0; color:#d9c5de; letter-spacing:.12em; }
+.tuning fieldset > div { position:relative; display:flex; margin-left:clamp(66px,5vw,105px); border-radius:14px; padding:3px;
+  background:#0e0919a6; box-shadow:inset 0 0 0 1px #d9b7ff26; }
+.tuning label {
+  display:grid; position:relative; place-items:center; flex:1; min-height:44px; border-radius:11px;
+  color:#e1d3e4; letter-spacing:.04em; font-size:clamp(15px,1.1vw,19px);
+}
+.tuning input { position:absolute; margin:0; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.tuning label:has(:focus-visible) { outline:2px solid #ffdebe;outline-offset:2px; }
+.tuning label:has(:checked) { color:#26162d; }
+.tuning fieldset > div::before {
+  content:""; position:absolute; inset:3px auto 3px 3px; width:calc((100% - 6px) / 2); border-radius:11px;
+  background:linear-gradient(135deg,#fff3ef,var(--accent));
+  box-shadow:inset 0 1px #fffe,0 2px 16px #c3a1f333;
+}
+#tone > div::before { width:calc((100% - 6px) / 3); }
+.tuning div:has(label:nth-child(2) :checked)::before { transform:translateX(100%); }
+.tuning div:has(label:nth-child(3) :checked)::before { transform:translateX(200%); }
+@supports not selector(:has(:checked)) {
+  .tuning fieldset > div::before { display:none; }
+  .tuning label { display:flex; justify-content:center; gap:5px; }
+  .tuning input { position:static; width:auto; height:auto; opacity:1; }
+}
+.audition {
+  display:grid; grid-template-columns:clamp(66px,5vw,105px) auto;
+  row-gap:10px; border-top:1px solid #e2bdff30; padding-top:21px; margin:26px 0;
+  font-size:clamp(17px,1.34vw,23px); line-height:1.78;
+}
+.audition span { color:#e5d0ec; font-size:.86em; line-height:2.07; }
+.audition span:nth-last-of-type(1) { color:var(--accent); }
+.audition p { font-family:var(--serif); color:#fff6f6; }
+#sample-line { min-height:3.56em; text-wrap:balance; }
+.creation .primary { min-height:50px; font-size:clamp(16px,1.18vw,21px); }
+@media (prefers-reduced-motion:no-preference) {
+  [data-motion="on"] .tuning fieldset > div::before { transition:transform .32s var(--ease); }
+  [data-motion="on"] .tuning label { transition:color .18s ease,box-shadow .33s ease; }
+  [data-motion="on"] .tuning label:hover { box-shadow:inset 0 0 0 1px #e3c8f499; }
+  [data-motion="on"] .persona h3 { transition:color .46s; }
+  [data-motion="on"] .hero.in-view .hero-message img { animation:message-glow 5s ease-in-out infinite; }
+}
+@keyframes message-glow {
+  50% { box-shadow:0 0 0 1px #f4d9ffb3,0 0 0 5px #debdff11,0 0 25px #ca9aff69; }
+}
+@media(max-width:1100px) {
+  .studio-inner { grid-template-columns:50% 1fr; }
+  .creation { padding:50px 5vw 50px 1.5vw; }
+  .relic { mask-image:linear-gradient(90deg,#000 85%,transparent),linear-gradient(transparent,#000 9%,#000 92%,transparent); mask-composite:intersect; }
+  .hero-message { max-width:47%; gap:12px; padding:10px 16px 10px 12px; }
+  .hero-message p { font-size:15px; }
+  .hero-message img { width:40px; }
+}
+@media(max-width:1000px) and (max-aspect-ratio:4/5) {
+  .hero-message { max-width:90%; }
+  .hero-inner .actions { margin-top:auto; }
+  .hero-inner { padding-bottom:6vw; align-items:center; text-align:center; }
+}
+@media (max-width:760px), (max-width:950px) and (max-height:520px) and (pointer:coarse) {
+  .hero-message { margin-top:clamp(14px,2.8svh,26px); gap:12px; padding:9px 14px; text-align:left; border-radius:16px 16px 16px 5px; }
+  .hero-message img { width:36px; }
+  .hero-message .sender { font-size:13px; line-height:1.55; }
+  .hero-message time { font-size:11px; }
+  .hero-message p { font-size:14px; }
+  .creation { padding:28px var(--gutter) 48px; width:100%; }
+  .creation h2 { font-size:clamp(32px,8.2vw,48px); }
+  .persona { margin-block:18px 20px; gap:14px; }
+  .persona .avatar { width:44px; height:44px; }
+  .persona h3 { font-size:21px; }
+  .persona p { font-size:14px; }
+  .tuning label,.tuning legend { font-size:15px; }
+  .tuning fieldset > div { margin-left:56px; }
+  .audition { font-size:16px; grid-template-columns:56px auto; margin-block:20px; padding-top:16px; row-gap:8px; }
+  .creation .primary { width:100%; }
+}
+@media(max-width:760px) and (orientation:portrait) {
+  .hero-message { max-width:100%; }
+  .studio-inner { display:flex; flex-direction:column; align-items:center; }
+  .relic { width:min(100%,520px); aspect-ratio:1.11; mask-image:linear-gradient(#000 74%,transparent); }
+  .relic-image { object-position:0% 50%; }
+  .creation { margin-top:max(-11vw,-54px); padding-top:0; max-width:540px; }
+  .creation h2 { text-align:center; }
+}
+@media(max-width:365px) and (orientation:portrait) {
+  .hero-message { gap:9px; padding:7px 10px; margin-top:10px; }
+  .hero-message p { font-size:13px; }
+  .hero-message img { width:32px; }
+  #sample-line { min-height:5.34em; }
+}
+@media(max-width:950px) and (orientation:landscape) {
+  .hero-message { margin-top:14px; padding:6px 11px; gap:10px; max-width:48%; }
+  .hero-message p { font-size:13px; line-height:1.55; }
+  .hero-message img { width:34px; }
+  .hero-message .sender { font-size:12px; }
+  .hero-inner .actions { margin-top:15px; }
+  .creation { padding:36px 5vw 40px 0; }
+  .creation h2 { font-size:33px; }
+  .creation .primary { min-height:46px; }
+}
+@media (forced-colors:active) {
+  .tuning label:has(:checked) { outline:2px solid Highlight; }
+}
