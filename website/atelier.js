@@ -144,17 +144,6 @@
       dialog.addEventListener('close', onClose);
     }
 
-    var memoryLink = document.querySelector('[data-memory]');
-    var memory = document.getElementById('memory-source');
-    if (memoryLink && memory) memoryLink.addEventListener('click', function (event) {
-      if (!isPlainClick(event)) return;
-      event.preventDefault();
-      memory.open = true;
-      if (location.hash !== memoryLink.hash) history.pushState(null, '', memoryLink.hash);
-      document.getElementById('memory').scrollIntoView();
-      memory.querySelector('summary').focus({preventScroll: true});
-    });
-
     var viewer = document.getElementById('image-viewer');
     var image = viewer && viewer.querySelector('img');
     var caption = viewer && viewer.querySelector('[data-caption-out]');
@@ -249,13 +238,7 @@
       var enabled = motionWanted && !reduced.matches;
       root.dataset.motion = enabled ? 'on' : 'off';
       root.classList.toggle('motion-off', !enabled);
-      if (!enabled) {
-        stopTabMotion.forEach(function (stop) { stop(); });
-        // A closing details element may still own a transition from its open state.
-        if (document.getAnimations) document.getAnimations().forEach(function (animation) {
-          animation.cancel();
-        });
-      }
+      if (!enabled) stopTabMotion.forEach(function (stop) { stop(); });
       if (!motionButton) return;
       motionButton.setAttribute('aria-pressed', String(enabled));
       motionButton.disabled = reduced.matches;

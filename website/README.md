@@ -13,7 +13,8 @@ node scripts/website-preview.mjs
 
 ## 正式版入口
 
-- `index.html` 和 `atelier.js` 维护导航、记忆关联、原图查看和动态偏好。`scene.js` 处理三种预写场景与阅读进度。样式分为全局、场景、记忆、日常和紧凑布局，详情见 [设计依据](./DESIGN.md)。
-- `starlight.js` 统一管理指针与时间。`crystal.js` 从数学曲面绘制首页光带，`comet.js` 绘制指针反馈，`nocturne.js` 绘制月窗与书印，`orbit.js` 管理日常区的轨道。两端共享交互状态。
-- `assets/hall/ribbon.webp` 是曲面的静态降级帧，`assets/hall/song.woff2` 是官网字形子集。字形与现有字标的许可证随导出包发布。
-- 在仓库根目录运行 `node scripts/website-export.mjs <空目录>` 以构建发布包。正式站和 GitHub Pages 使用同一份相对路径静态文件。网页不请求麦克风或模型服务。
+- `index.html` 共用场景状态。桌面与手机分别加载横竖景别，`pocket.css` 处理紧凑布局和手机触屏横屏。主样式在 `atelier.css`，场景和日常在 `scene.css`、`life.css`。
+- `atelier.js` 处理导航、标签、图集、焦点及动态偏好，`scene.js` 处理三个场景的阅读进度。示例在浏览器内运行，无需模型或设备权限。
+- `starlight.js` 维护统一动效时钟和指针输入，`crystal.js`、`comet.js` 和 `rain.js` 分别绘制湖面晶翼、鼠标光迹和雨窗。新画面与字形子集在 `assets/astral/`。字体许可证随导出包发布。
+- `node scripts/website-export.mjs <空目录>` 只导出首页、说明页、直接引用的静态资源和动态湖景所需的水面图。正式站和 GitHub Pages 使用相对资源路径。
+- [设计依据](./DESIGN.md) 记录官网调研、光色、动效与降级规则。

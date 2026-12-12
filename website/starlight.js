@@ -4,6 +4,8 @@
   const root = document.documentElement;
   const hero = document.getElementById('hero');
   const evening = document.getElementById('daily');
+  const fireflies = evening.querySelector('.fireflies');
+  const ctx = fireflies.getContext('2d');
   const visible = new Set();
   const pointer = { x: 0, y: 0, active: false, coarse: false, down: false, overUI: false, serial: 0 };
   const state = { pointer, time: 0, delta: 0, quality: 1 };
@@ -14,6 +16,47 @@
   let previous = 0;
   let slowFrames = 0;
   let lastInput = 0;
+  let lastPaint = 0;
+  const motes = Array.from({length: 45}, (_, i) => ({
+    x: (i * .61803399 + .27) % 1,
+    y: (i * .41421356 + .61) % 1,
+    speed: .4 + (i % 7) * .12,
+    size: i % 5 === 0 ? 30 : 12 + (i % 4) * 3
+  }));
+  const ember = document.createElement('canvas');
+  ember.width = ember.height = 64;
+  const brush = ember.getContext('2d');
+  const halo = brush.createRadialGradient(32,32,0,32,32,32);
+  halo.addColorStop(0,'#fff9eb');
+  halo.addColorStop(.09,'#fff1ce');
+  halo.addColorStop(.2,'#ffd6b599');
+  halo.addColorStop(1,'#ffc9bd00');
+  brush.fillStyle = halo;
+  brush.fillRect(0,0,64,64);
+
+  const sizeObserver = new ResizeObserver(([entry]) => {
+    fireflies.width = Math.round(entry.contentRect.width);
+    fireflies.height = Math.round(entry.contentRect.height);
+  });
+  sizeObserver.observe(evening);
+
+  function eveningLight() {
+    if (!visible.has(evening) || state.time - lastPaint < 32) return;
+    lastPaint = state.time;
+    const w = fireflies.width, h = fireflies.height;
+    const seconds = state.time / 1000;
+    ctx.clearRect(0,0,w,h);
+    const count = Math.floor((w < 760 ? 18 : motes.length) * state.quality);
+    for (let i=0; i<count; i++) {
+      const mote = motes[i];
+      const phase = seconds * mote.speed + i;
+      const x = mote.x*w + Math.sin(phase*.71)*19;
+      const y = (.33+mote.y*.37)*h + Math.cos(phase*.64)*13;
+      ctx.globalAlpha = .08 + .69*Math.pow(.5+.5*Math.sin(phase),3);
+      ctx.drawImage(ember,x,y,mote.size,mote.size);
+    }
+  }
+
   function tick(now) {
     frame = 0;
     if (!enabled) return;
@@ -27,6 +70,7 @@
       slowFrames = 0;
     }
     if (pointer.coarse && !pointer.down && now - lastInput > 440) pointer.active = false;
+    eveningLight();
     window.dispatchEvent(new CustomEvent('astralframe', { detail: state }));
     if (visible.size || now - lastInput < 1200) wake();
     else previous = 0;
@@ -45,6 +89,7 @@
       cancelAnimationFrame(frame);
       frame = previous = 0;
       pointer.active = pointer.down = false;
+      ctx.clearRect(0,0,fireflies.width,fireflies.height);
       window.dispatchEvent(new Event('astralpause'));
     }
   }
