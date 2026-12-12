@@ -36,7 +36,7 @@
         var visible = expanded ? target : initial;
         if (!visible || !animate || !motionAllowed() || !visible.animate) return;
         var animation = visible.animate([
-          { opacity: 0, transform: 'translateY(6px)' },
+          { opacity: .65, transform: 'translateY(5px)' },
           { opacity: 1, transform: 'translateY(0)' }
         ], { duration: 240, easing: 'cubic-bezier(.2,.75,.25,1)' });
         animations.set(target, animation);

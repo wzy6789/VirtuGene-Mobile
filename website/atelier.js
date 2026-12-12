@@ -76,15 +76,14 @@
           panel.setAttribute('aria-hidden', String(!active));
         });
         updateIndicator();
-        if (changed && animate && root.dataset.motion === 'on') {
-          var panel = document.getElementById(selected.getAttribute('aria-controls'));
-          Array.from(panel.children).forEach(function (content) {
-            if (!content.animate) return;
-            animations.push(content.animate([
-              { opacity: 0, transform: 'translateY(7px)' },
-              { opacity: 1, transform: 'translateY(0)' }
-            ], { duration: 220, easing: 'cubic-bezier(.2,.75,.25,1)' }));
-          });
+        var panel = document.getElementById(selected.getAttribute('aria-controls'));
+        var content = panel.querySelector('.scene-frames');
+        if (changed && animate && root.dataset.motion === 'on' && content && content.animate) {
+          // A tab change never moves the hit area or hides the glass surface.
+          animations.push(content.animate([
+            { opacity: .62, transform: 'translateY(4px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ], { duration: 240, easing: 'cubic-bezier(.2,.75,.25,1)' }));
         }
         if (focus) selected.focus({ preventScroll: true });
       }
