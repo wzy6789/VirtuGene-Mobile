@@ -40,6 +40,12 @@ html:not(.js) .primary-nav a { font-size:14px; letter-spacing:0; }
   mask-image: linear-gradient(transparent,#000 10%,#000 80%,transparent);
 }
 .hero-art img { object-position:center; }
+.crystal {
+  mask-image:linear-gradient(transparent,#000 10%,#000 80%,transparent);
+  mask-position:center;
+  mask-size:100% min(100%, 181vw);
+  mask-repeat:no-repeat;
+}
 .hero-inner {
   min-height:clamp(490px, calc(100svh - var(--bar)), 220vw);
   justify-content:space-between; align-items:center;
@@ -120,7 +126,7 @@ html:not(.js) .feature-panel,html:not(.js) .experience-head { grid-column:1; gri
     min-height:clamp(310px,calc(100svh - var(--bar)),68vw); padding-block:36px;
   }
   .hero h1 { font-size:5.6vw; text-align:left; }
-  .hero-art { mask-image:none; }
+  .hero-art,.crystal { mask-image:none; }
   .hero-art img { object-position:60% 31%; }
   .hero::before { background:linear-gradient(90deg,#10082175,transparent 62%); }
   .actions { flex-direction:row; width:auto; gap:18px; margin-top:22px; }

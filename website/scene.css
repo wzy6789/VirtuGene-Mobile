@@ -74,14 +74,33 @@ html:not(.js) .experience-head { grid-row: 1 / span 3; }
 html:not(.js) [data-reveal] { margin-top: 28px; padding-top: 24px; border-top: 1px solid #e5d2e280; }
 html:not(.js) .scene-stage { background: #271b30ee; }
 @media (prefers-reduced-motion:no-preference) {
-  [data-motion="on"] .tabs::after { transition: transform .32s var(--ease),width .25s var(--ease); }
-  [data-motion="on"] .in-view #panel-voice:not([hidden]) .scene-wave:not([hidden]) i {
-    animation: waveform 1.5s ease-in-out infinite alternate;
+  [data-motion="on"] .tabs::after { transition: transform .38s var(--ease),width .28s var(--ease); }
+  [data-motion="on"] .tabs button { transition:color .28s ease, text-shadow .28s ease; }
+  [data-motion="on"] .tabs button[aria-selected="true"] { text-shadow:0 0 14px #ffd7d688; }
+  [data-motion="on"] .experience::after {
+    content:""; pointer-events:none; position:absolute; inset:0; z-index:-2;
+    background: radial-gradient(ellipse at 26% 36%,#9486ff3b,transparent 69%),
+                linear-gradient(135deg,#452b7847,#15184c69);
+    opacity:0; transition:opacity .65s ease;
   }
-  [data-motion="on"] .in-view #panel-voice:not([hidden]) .scene-wave i:nth-child(2n) { animation-delay:-.7s; }
-  [data-motion="on"] .in-view #panel-voice:not([hidden]) .scene-wave i:nth-child(3n) { animation-delay:-1.1s; }
+  [data-motion="on"] .experience:has(#tab-voice[aria-selected="true"])::after { opacity:.52; }
+  [data-motion="on"] .experience:has(#tab-story[aria-selected="true"])::after { opacity:1; }
+  [data-motion="on"] .in-view #panel-voice:not([hidden]) [data-scene-initial]:not([hidden]) .scene-wave i {
+    animation: waveform 2.6s ease-in-out infinite;
+    animation-delay: calc(-.105s * var(--beat, 1));
+  }
+  .scene-wave i:nth-child(4n+1) { --beat: 4; }
+  .scene-wave i:nth-child(4n+2) { --beat: 9; }
+  .scene-wave i:nth-child(4n+3) { --beat: 14; }
+  .scene-wave i:nth-child(5n) { --beat: 20; }
 }
-@keyframes waveform { from { transform:scaleY(.45); } to { transform:scaleY(1); } }
+@keyframes waveform {
+  0%,100% { transform:scaleY(.45); opacity:.7; }
+  22% { transform:scaleY(.86); opacity:1; }
+  41% { transform:scaleY(.53); }
+  62% { transform:scaleY(1); opacity:1; }
+  83% { transform:scaleY(.31); opacity:.64; }
+}
 @media (max-width:1050px) {
   .experience-grid { grid-template-columns: .78fr 1fr; gap: 42px 4%; }
   .scene-stage { padding: 32px; }
